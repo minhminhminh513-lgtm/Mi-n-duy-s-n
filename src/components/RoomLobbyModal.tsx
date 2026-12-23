@@ -6,6 +6,7 @@ import {
   KeyRound,
   LogOut,
   Plus,
+  QrCode,
   RefreshCw,
   Shuffle,
   Trash2,
@@ -17,6 +18,7 @@ import { CHARACTERS, getCharacterById } from '../gameData';
 import { REGION_LIST, REGIONS } from '../regions';
 import { PublicRoomSummary, RegionId, RoomSnapshot } from '../types';
 import { CHIBI_ACCENT_MAP, ChibiPawn3D } from './ChibiPawn3D';
+import { QrCodeCard } from './QrCodeModal';
 
 interface RoomLobbyModalProps {
   open: boolean;
@@ -38,6 +40,8 @@ interface RoomLobbyModalProps {
   onAddBot: () => void;
   onRemoveBot: (botId: string) => void;
   onStartRoomMatch: () => void;
+  initialJoinCode?: string;
+  onOpenQr?: () => void;
 }
 
 export function RoomLobbyModal({
@@ -60,9 +64,18 @@ export function RoomLobbyModal({
   onAddBot,
   onRemoveBot,
   onStartRoomMatch,
+  initialJoinCode,
+  onOpenQr,
 }: RoomLobbyModalProps) {
-  const [joinCode, setJoinCode] = useState('');
+  const [joinCode, setJoinCode] = useState(initialJoinCode || '');
   const [copied, setCopied] = useState(false);
+  const [showQr, setShowQr] = useState(true);
+
+  useEffect(() => {
+    if (initialJoinCode) {
+      setJoinCode(initialJoinCode.toUpperCase().slice(0, 6));
+    }
+  }, [initialJoinCode]);
 
   useEffect(() => {
     if (open && !room) {
@@ -237,51 +250,90 @@ export function RoomLobbyModal({
                 )}
               </div>
 
-              <div className="flex items-center justify-between text-xs text-[#9FB0C4] pt-1">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#9FB0C4] pt-1">
                 <span>
                   Tên của bạn: <strong className="text-[#FFE89A]">{playerName}</strong> · Nhân vật:{' '}
                   <strong className="text-[#FFE89A]">{getCharacterById(playerCharacterId).name}</strong>
                 </span>
-                <button
-                  type="button"
-                  onClick={onClose}
-                  className="px-4 py-2 rounded-lg bg-[#182E49] hover:bg-[#223F63] text-[#FFFDF5] font-semibold cursor-pointer"
-                >
-                  Chơi ngay cùng máy
-                </button>
+                <div className="flex items-center gap-2">
+                  {onOpenQr && (
+                    <button
+                      type="button"
+                      onClick={onOpenQr}
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#102E52] hover:bg-[#194473] border border-[#FFE066]/55 text-[#FFE89A] font-bold cursor-pointer"
+                    >
+                      <QrCode className="w-3.5 h-3.5 text-[#FFE066]" />
+                      <span>Mã QR trò chơi</span>
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={onClose}
+                    className="px-4 py-2 rounded-lg bg-[#182E49] hover:bg-[#223F63] text-[#FFFDF5] font-semibold cursor-pointer"
+                  >
+                    Chơi ngay cùng máy
+                  </button>
+                </div>
               </div>
             </>
           ) : (
             /* INSIDE AN ACTIVE ROOM LOBBY */
             <div className="space-y-4">
-              {/* Big Copyable Room Code Banner */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl bg-[#081321] border-2 border-[#FFE066]">
-                <div>
-                  <span className="text-[11px] font-semibold text-[#B8C4D4]">
-                    MÃ PHÒNG CỦA NHÓM (gửi cho bạn bè nhập để vào)
-                  </span>
-                  <div className="font-mono text-3xl font-black tracking-[0.22em] text-[#FFE066] mt-0.5">
-                    {room.code}
+              {/* Big Copyable Room Code Banner + Scannable QR Code */}
+              <div className="p-4 rounded-xl bg-[#081321] border-2 border-[#FFE066] space-y-3">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div>
+                    <span className="text-[11px] font-semibold text-[#B8C4D4]">
+                      MÃ PHÒNG CỦA NHÓM (gửi mã hoặc quét QR để vào ngay)
+                    </span>
+                    <div className="font-mono text-3xl font-black tracking-[0.22em] text-[#FFE066] mt-0.5">
+                      {room.code}
+                    </div>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setShowQr((v) => !v)}
+                      className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border text-xs font-bold cursor-pointer transition-colors ${
+                        showQr
+                          ? 'bg-[#102E52] border-[#FFE066] text-[#FFE89A]'
+                          : 'bg-[#14253B] border-[#58B6FF]/55 text-[#A5D8FF]'
+                      }`}
+                    >
+                      <QrCode className="w-4 h-4" />
+                      <span>{showQr ? 'Ẩn QR' : 'Hiện QR'}</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleCopyCode}
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#FFE066] text-[#0D1827] text-xs font-black cursor-pointer"
+                    >
+                      {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
+                      <span>{copied ? 'Đã sao chép!' : 'Sao chép mã'}</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={onLeaveRoom}
+                      className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#4A141E] border border-[#FF6B81]/50 text-[#FFD4DB] text-xs font-bold cursor-pointer"
+                    >
+                      <LogOut className="w-4 h-4" />
+                      <span>Rời phòng</span>
+                    </button>
                   </div>
                 </div>
-                <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={handleCopyCode}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#FFE066] text-[#0D1827] text-xs font-black cursor-pointer"
-                  >
-                    {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
-                    <span>{copied ? 'Đã sao chép!' : 'Sao chép mã'}</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={onLeaveRoom}
-                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#4A141E] border border-[#FF6B81]/50 text-[#FFD4DB] text-xs font-bold cursor-pointer"
-                  >
-                    <LogOut className="w-4 h-4" />
-                    <span>Rời phòng</span>
-                  </button>
-                </div>
+
+                {showQr && (
+                  <div className="pt-3 border-t border-[#DFB659]/25 flex flex-col sm:flex-row items-center gap-4 justify-center">
+                    <QrCodeCard
+                      url={`${window.location.origin}${window.location.pathname}?room=${encodeURIComponent(room.code)}`}
+                      roomCode={room.code}
+                      size={156}
+                      compact
+                      label="Quét mã QR vào phòng"
+                      sublabel="Mở camera điện thoại quét để vào thẳng phòng nhóm này."
+                    />
+                  </div>
+                )}
               </div>
 
               {/* Host Region Selector */}

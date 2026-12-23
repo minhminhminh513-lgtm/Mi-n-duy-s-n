@@ -142,8 +142,8 @@ export function CharacterStage360({
     const isSoftware = isSoftwareGlRef.current;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.12;
-    renderer.setPixelRatio(isSoftware ? 1 : Math.min(window.devicePixelRatio || 1, 2));
+    renderer.toneMappingExposure = 1.02;
+    renderer.setPixelRatio(isSoftware ? 1 : Math.min(window.devicePixelRatio || 1, 1.5));
     renderer.shadowMap.enabled = !isSoftware;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.domElement.style.display = 'block';
@@ -168,12 +168,12 @@ export function CharacterStage360({
     scene.environment = envTarget.texture;
     pmrem.dispose();
 
-    const camera = new THREE.PerspectiveCamera(36, width / height, 0.1, 45);
-    camera.position.set(0.06, 1.38, 4.12);
+    const camera = new THREE.PerspectiveCamera(35, width / height, 0.1, 45);
+    camera.position.set(0.08, 1.14, 3.18);
     cameraRef.current = camera;
 
     const controls = new OrbitControls(camera, renderer.domElement);
-    controls.target.set(0.06, 0.82, 0);
+    controls.target.set(0.06, 0.68, 0);
     controls.enablePan = false;
     controls.enableDamping = !isSoftware;
     controls.dampingFactor = 0.07;
@@ -194,15 +194,15 @@ export function CharacterStage360({
     };
     controls.addEventListener('start', handleControlStart);
 
-    // 3-point warm/cool theatrical lighting rig
-    const hemiLight = new THREE.HemisphereLight(0xb5d3ff, 0x3b2619, 1.15);
+    // Cozy balanced studio lighting rig — gentle on muted heritage colors
+    const hemiLight = new THREE.HemisphereLight(0xd4e2f5, 0x452d36, 1.25);
     scene.add(hemiLight);
 
-    const keyLight = new THREE.DirectionalLight(0xfff1d6, 2.6);
-    keyLight.position.set(3.2, 5.0, 4.2);
+    const keyLight = new THREE.DirectionalLight(0xfff1dc, 2.15);
+    keyLight.position.set(2.8, 4.8, 4.4);
     if (!isSoftware) {
       keyLight.castShadow = true;
-      keyLight.shadow.mapSize.set(1024, 1024);
+      keyLight.shadow.mapSize.set(512, 512);
       keyLight.shadow.camera.near = 1;
       keyLight.shadow.camera.far = 16;
       keyLight.shadow.camera.left = -3.4;
@@ -214,12 +214,16 @@ export function CharacterStage360({
     }
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0x7cc4ff, 1.45);
-    rimLight.position.set(-3.2, 2.8, -3.5);
+    const fillLight = new THREE.DirectionalLight(0xf0dce2, 0.7);
+    fillLight.position.set(-2.2, 1.9, 3.2);
+    scene.add(fillLight);
+
+    const rimLight = new THREE.DirectionalLight(0x9bc4de, 1.35);
+    rimLight.position.set(-3.0, 2.9, -3.4);
     scene.add(rimLight);
 
-    const accentLight = new THREE.PointLight(new THREE.Color(accentColor), 2.2, 6.5, 1.6);
-    accentLight.position.set(1.2, 1.0, 1.8);
+    const accentLight = new THREE.PointLight(new THREE.Color(accentColor), 1.85, 6.5, 1.5);
+    accentLight.position.set(1.15, 1.05, 1.65);
     scene.add(accentLight);
     accentLightRef.current = accentLight;
 
@@ -380,6 +384,28 @@ export function CharacterStage360({
     scene.add(subjectRoot);
     subjectRootRef.current = subjectRoot;
 
+    // Subtle floating golden sparkles halo (10 lightweight instanced gems)
+    const sparkleCount = 10;
+    const sparkleGeo = trackEnvGeo(new THREE.OctahedronGeometry(0.024, 0));
+    const sparkleMat = trackEnvMat(
+      new THREE.MeshBasicMaterial({
+        color: 0xe8d5a2,
+        transparent: true,
+        opacity: 0.72,
+      }),
+    );
+    const sparkles = new THREE.InstancedMesh(sparkleGeo, sparkleMat, sparkleCount);
+    sparkles.frustumCulled = false;
+    scene.add(sparkles);
+    const sparkleSeeds = Array.from({ length: sparkleCount }, (_, i) => ({
+      angle: (i / sparkleCount) * Math.PI * 2,
+      radius: 0.78 + (i % 3) * 0.24,
+      baseY: 0.28 + ((i * 41) % 90) / 86,
+      speed: 0.18 + (i % 3) * 0.08,
+      phase: i * 1.15,
+    }));
+    const sparkleDummy = new THREE.Object3D();
+
     // ResizeObserver for responsive full-card framing
     const resizeObserver = new ResizeObserver((entries) => {
       for (const entry of entries) {
@@ -445,15 +471,34 @@ export function CharacterStage360({
       lastTime = now;
       elapsed += dt;
 
-      // Subtle living artisan idle breathing & calm head turn
+      // Cute playful idle bounce, gentle head tilt & arm sway
       const rig = rigRef.current;
       if (rig) {
-        rig.upperBody.position.y = rig.upperBodyBaseY + Math.sin(elapsed * 2.0) * 0.008;
-        rig.headGroup.rotation.y = Math.sin(elapsed * 0.9) * 0.055;
-        rig.headGroup.rotation.x = Math.sin(elapsed * 1.45) * 0.018;
-        rig.leftArm.rotation.x = Math.sin(elapsed * 1.25) * 0.04;
-        rig.rightArm.rotation.x = -Math.sin(elapsed * 1.25) * 0.04;
+        rig.upperBody.position.y = rig.upperBodyBaseY + Math.sin(elapsed * 2.6) * 0.012;
+        rig.headGroup.rotation.y = Math.sin(elapsed * 1.1) * 0.08;
+        rig.headGroup.rotation.z = Math.sin(elapsed * 1.8) * 0.045;
+        rig.headGroup.rotation.x = Math.sin(elapsed * 1.6) * 0.022;
+        rig.leftArm.rotation.x = Math.sin(elapsed * 1.7) * 0.075;
+        rig.rightArm.rotation.x = -Math.sin(elapsed * 1.7) * 0.075;
       }
+
+      // Gently orbit floating 5D golden star sparkles around the character
+      for (let i = 0; i < sparkleCount; i++) {
+        const s = sparkleSeeds[i];
+        const a = s.angle + elapsed * s.speed;
+        const y = s.baseY + Math.sin(elapsed * 2.1 + s.phase) * 0.09;
+        const sc = 0.55 + (Math.sin(elapsed * 3.4 + s.phase) * 0.5 + 0.5) * 0.95;
+        sparkleDummy.position.set(
+          Math.cos(a) * s.radius - 0.15,
+          y,
+          Math.sin(a) * s.radius,
+        );
+        sparkleDummy.rotation.set(elapsed * 1.8 + i, elapsed * 2.2, 0);
+        sparkleDummy.scale.setScalar(sc);
+        sparkleDummy.updateMatrix();
+        sparkles.setMatrixAt(i, sparkleDummy.matrix);
+      }
+      sparkles.instanceMatrix.needsUpdate = true;
 
       // Orbit camera smoothly via snap button or auto-spin
       offsetVec.copy(camera.position).sub(controls.target);
@@ -472,18 +517,19 @@ export function CharacterStage360({
         offsetVec.setFromSpherical(spherical);
         camera.position.copy(controls.target).add(offsetVec);
       } else if (autoSpinRef.current) {
-        spherical.theta += dt * 0.62;
+        spherical.theta += dt * 0.36;
         offsetVec.setFromSpherical(spherical);
         camera.position.copy(controls.target).add(offsetVec);
       }
 
       controls.update();
 
-      // Update degree readout only when integer degree changes
+      // Throttle React degree readout updates (every 5° instead of 60Hz re-renders!)
       offsetVec.copy(camera.position).sub(controls.target);
       spherical.setFromVector3(offsetVec);
       const deg = normalizeAngleDeg((spherical.theta * 180) / Math.PI);
-      if (deg !== lastReportedDegRef.current) {
+      const diff = Math.abs(deg - lastReportedDegRef.current);
+      if (diff >= 5 && diff <= 355) {
         lastReportedDegRef.current = deg;
         setAngleDeg(deg);
       }
@@ -618,8 +664,8 @@ export function CharacterStage360({
     const camera = cameraRef.current;
     const controls = controlsRef.current;
     if (camera && controls) {
-      camera.position.set(0.06, 1.38, 4.12);
-      controls.target.set(0.06, 0.82, 0);
+      camera.position.set(0.08, 1.14, 3.18);
+      controls.target.set(0.06, 0.68, 0);
       controls.update();
     }
     snapTargetAzimuthRef.current = 0;

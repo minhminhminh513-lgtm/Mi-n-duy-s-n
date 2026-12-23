@@ -7,6 +7,7 @@ import {
   Home,
   PanelRightClose,
   PanelRightOpen,
+  QrCode,
   RotateCcw,
   Users,
   Volume2,
@@ -25,6 +26,7 @@ import {
   RulesScreen,
 } from './components/OnboardingScreens';
 import { PlayerPanel } from './components/PlayerPanel';
+import { QrCodeModal } from './components/QrCodeModal';
 import { RoomLobbyModal } from './components/RoomLobbyModal';
 import {
   TradeBuilderModal,
@@ -150,7 +152,10 @@ export default function App() {
 
   const [diceThemePairIdx, setDiceThemePairIdx] = useState(0);
   const [roomModalOpen, setRoomModalOpen] = useState(false);
+  const [qrModalOpen, setQrModalOpen] = useState(false);
+  const [inviteRoomCode, setInviteRoomCode] = useState<string>('');
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const handledUrlInviteRef = useRef(false);
 
   const toastTimerRef = useRef<number | null>(null);
   const botActionRef = useRef<number | null>(null);
@@ -236,6 +241,31 @@ export default function App() {
       showToast(message, 'warn');
     },
   });
+
+  // Auto-open room lobby & attempt join when opened via a scanned ?room=CODE QR link
+  useEffect(() => {
+    if (handledUrlInviteRef.current) return;
+    const params = new URLSearchParams(window.location.search);
+    const rawCode = params.get('room');
+    if (!rawCode) return;
+    const cleanCode = rawCode.replace(/[^a-zA-Z0-9]/g, '').toUpperCase().slice(0, 6);
+    if (cleanCode.length < 4) return;
+    handledUrlInviteRef.current = true;
+    setInviteRoomCode(cleanCode);
+    setRoomModalOpen(true);
+    const slot0 = DEFAULT_SLOTS[0];
+    roomSocket.joinRoom({
+      code: cleanCode,
+      name: slot0.name.trim() || 'Khách chơi',
+      characterId: slot0.characterId,
+    });
+    showToast(`Đang vào phòng ${cleanCode} từ mã QR...`, 'info');
+    try {
+      window.history.replaceState({}, '', window.location.pathname);
+    } catch {
+      // Ignore history restrictions in sandboxed iframe
+    }
+  }, [roomSocket, showToast]);
 
   // Initialize a fresh match for 2-6 players
   const startMatch = useCallback(() => {
@@ -1425,6 +1455,16 @@ export default function App() {
       onAddBot={roomSocket.addBotToRoom}
       onRemoveBot={roomSocket.removeBotFromRoom}
       onStartRoomMatch={handleStartRoomMatch}
+      initialJoinCode={inviteRoomCode}
+      onOpenQr={() => setQrModalOpen(true)}
+    />
+  );
+
+  const qrModal = (
+    <QrCodeModal
+      open={qrModalOpen}
+      onClose={() => setQrModalOpen(false)}
+      roomCode={roomSocket.room?.code || null}
     />
   );
 
@@ -1435,8 +1475,10 @@ export default function App() {
         <HomeScreen
           onStart={() => setScreen('rules')}
           onOpenRooms={() => setRoomModalOpen(true)}
+          onOpenQr={() => setQrModalOpen(true)}
         />
         {roomModal}
+        {qrModal}
       </>
     );
   }
@@ -1449,6 +1491,7 @@ export default function App() {
           onContinue={() => setScreen('characters')}
         />
         {roomModal}
+        {qrModal}
       </>
     );
   }
@@ -1473,6 +1516,7 @@ export default function App() {
           activeRoomCode={roomSocket.room?.code || null}
         />
         {roomModal}
+        {qrModal}
       </>
     );
   }
@@ -1580,6 +1624,16 @@ export default function App() {
               <span className="hidden sm:inline font-mono">
                 {roomSocket.room ? roomSocket.room.code : 'Phòng / Mã'}
               </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setQrModalOpen(true)}
+              className="inline-flex items-center justify-center p-1.5 rounded-lg bg-[#162C47] hover:bg-[#1F3B5E] border border-[#FFE066]/55 text-[#FFE066] transition-colors cursor-pointer shrink-0"
+              title={roomSocket.room ? `Mã QR phòng ${roomSocket.room.code}` : 'Hiện mã QR trò chơi'}
+              aria-label="Mã QR"
+            >
+              <QrCode className="w-4 h-4" />
             </button>
 
             <button
@@ -2011,6 +2065,9 @@ export default function App() {
 
       {/* Room Lobby Modal (Create / Join by Code / Matchmaking) */}
       {roomModal}
+
+      {/* QR Code Modal (Game Link / Active Room Invite) */}
+      {qrModal}
 
       {/* Victory Modal */}
       {turnPhase === 'GAME_OVER' && players.length > 0 && (

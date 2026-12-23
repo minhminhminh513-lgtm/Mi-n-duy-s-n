@@ -40,204 +40,204 @@ export function getChibiLook(characterId: string): ChibiLook {
   return CHIBI_LOOKS[characterId] || CHIBI_LOOKS.tho_gom;
 }
 
-// High-saturation jewel-tone palette so every 3D artisan pops brightly off the painted map
+// Soft, refined Vietnamese heritage palette — calm, cozy, easy on the eyes
 export const CHIBI_ACCENT_MAP: Record<string, string> = {
-  tho_gom: '#2AA3FF',
-  nghe_nhan_lua: '#FF4174',
-  tho_non: '#00E096',
-  hoa_si_tranh: '#FFD43B',
-  tho_duc_dong: '#FF922B',
-  tho_may_tre: '#A9E34B',
-  tho_den_long: '#FF4E3D',
-  tho_moc: '#B16CFF',
-  tho_kim_hoan: '#FFE047',
-  tho_tra: '#2EE6A6',
-  tho_son_mai: '#FF5C8D',
-  tho_det_chieu: '#F59F00',
-  tho_theu: '#DA77F2',
-  tho_banh: '#69DB7C',
-  tho_trong: '#FF6B4A',
+  tho_gom: '#6E94B5',
+  nghe_nhan_lua: '#C28296',
+  tho_non: '#71A38F',
+  hoa_si_tranh: '#CCB06B',
+  tho_duc_dong: '#C48A62',
+  tho_may_tre: '#92AD70',
+  tho_den_long: '#C2746C',
+  tho_moc: '#8E7FA8',
+  tho_kim_hoan: '#CBB676',
+  tho_tra: '#689E8E',
+  tho_son_mai: '#B06A80',
+  tho_det_chieu: '#C4955A',
+  tho_theu: '#AD88B3',
+  tho_banh: '#7EA888',
+  tho_trong: '#C47D6A',
 };
 
 const CHIBI_LOOKS: Record<string, ChibiLook> = {
   tho_gom: {
-    robeTop: '#2AA3FF',
-    robeBottom: '#0A4B9C',
-    sash: '#FFF3B0',
-    hair: '#1A1F2E',
+    robeTop: '#567FA3',
+    robeBottom: '#2F4D6B',
+    sash: '#E8DFC5',
+    hair: '#2B2D3A',
     hat: 'headband',
-    hatColor: '#FFE066',
-    baseRim: '#38B6FF',
-    glowColor: '#66D0FF',
-    skin: '#FFE0C7',
+    hatColor: '#D6BE7B',
+    baseRim: '#6E94B5',
+    glowColor: '#8FB0CC',
+    skin: '#F2D6C1',
     prop: 'vase',
   },
   nghe_nhan_lua: {
-    robeTop: '#FF4174',
-    robeBottom: '#A60E3C',
-    sash: '#FFF0A8',
-    hair: '#1F1420',
+    robeTop: '#B56F84',
+    robeBottom: '#733D4E',
+    sash: '#EDE2CB',
+    hair: '#2E232C',
     hat: 'hair_bun',
-    hatColor: '#FFD43B',
-    baseRim: '#FF6B98',
-    glowColor: '#FF99B8',
-    skin: '#FFE4D0',
+    hatColor: '#D6BC7A',
+    baseRim: '#C28296',
+    glowColor: '#D6A3B3',
+    skin: '#F5DAC7',
     prop: 'silk',
   },
   tho_non: {
-    robeTop: '#00D68F',
-    robeBottom: '#007554',
-    sash: '#FFF6CC',
-    hair: '#1F1B22',
+    robeTop: '#5E917D',
+    robeBottom: '#35594B',
+    sash: '#EDE5D0',
+    hair: '#2B272D',
     hat: 'non_la',
-    hatColor: '#FFF0B8',
-    baseRim: '#3DF5B8',
-    glowColor: '#7EFFD2',
-    skin: '#FFE2CA',
+    hatColor: '#E3D5AE',
+    baseRim: '#71A38F',
+    glowColor: '#97BFAD',
+    skin: '#F2D7C2',
     prop: 'non_la_prop',
   },
   hoa_si_tranh: {
-    robeTop: '#FFD43B',
-    robeBottom: '#B87200',
-    sash: '#FF3B30',
-    hair: '#1C1D2A',
+    robeTop: '#C4A15A',
+    robeBottom: '#82642C',
+    sash: '#A6564E',
+    hair: '#292936',
     hat: 'beret',
-    hatColor: '#253852',
-    baseRim: '#FFE066',
-    glowColor: '#FFF099',
-    skin: '#FFDEC4',
+    hatColor: '#364659',
+    baseRim: '#CCB06B',
+    glowColor: '#DEC88E',
+    skin: '#F0D3BC',
     prop: 'scroll_brush',
   },
   tho_duc_dong: {
-    robeTop: '#FF922B',
-    robeBottom: '#A63D00',
-    sash: '#FFF3A8',
-    hair: '#1A151A',
+    robeTop: '#B57851',
+    robeBottom: '#73462B',
+    sash: '#E8DAC0',
+    hair: '#292226',
     hat: 'khan_dong',
-    hatColor: '#D9480F',
-    baseRim: '#FFA94D',
-    glowColor: '#FFC985',
-    skin: '#FCD5B5',
+    hatColor: '#8F4D2F',
+    baseRim: '#C48A62',
+    glowColor: '#D6A685',
+    skin: '#EBCCAF',
     prop: 'bronze_urn',
   },
   tho_may_tre: {
-    robeTop: '#A9E34B',
-    robeBottom: '#4B8200',
-    sash: '#FFF5B8',
-    hair: '#1B1C19',
+    robeTop: '#7D995D',
+    robeBottom: '#4A5E34',
+    sash: '#EBE2C8',
+    hair: '#292A26',
     hat: 'straw_hat',
-    hatColor: '#FFE07A',
-    baseRim: '#C0EB75',
-    glowColor: '#D8F5A2',
-    skin: '#FFE0C2',
+    hatColor: '#D9C893',
+    baseRim: '#92AD70',
+    glowColor: '#B2C795',
+    skin: '#F0D5BC',
     prop: 'bamboo_basket',
   },
   tho_den_long: {
-    robeTop: '#FF4E3D',
-    robeBottom: '#9E1111',
-    sash: '#FFF099',
-    hair: '#1E1520',
+    robeTop: '#B36159',
+    robeBottom: '#703530',
+    sash: '#E6D4A3',
+    hair: '#2B222A',
     hat: 'ribbon',
-    hatColor: '#FFD43B',
-    baseRim: '#FF7D6B',
-    glowColor: '#FFB0A3',
-    skin: '#FFE4CE',
+    hatColor: '#CCB272',
+    baseRim: '#C2746C',
+    glowColor: '#D6968F',
+    skin: '#F5DAC6',
     prop: 'lantern',
   },
   tho_moc: {
-    robeTop: '#B16CFF',
-    robeBottom: '#5B1BB8',
-    sash: '#FFE89A',
-    hair: '#191426',
+    robeTop: '#7C6D96',
+    robeBottom: '#4D4163',
+    sash: '#E6D8B5',
+    hair: '#272330',
     hat: 'cap',
-    hatColor: '#3A1C71',
-    baseRim: '#C996FF',
-    glowColor: '#E1C4FF',
-    skin: '#FFE0C6',
+    hatColor: '#483866',
+    baseRim: '#8E7FA8',
+    glowColor: '#B0A3C4',
+    skin: '#F2D6C0',
     prop: 'mallet_chisel',
   },
   tho_kim_hoan: {
-    robeTop: '#FFE047',
-    robeBottom: '#9E6200',
-    sash: '#FFFDF0',
-    hair: '#1F1812',
+    robeTop: '#C2AC68',
+    robeBottom: '#7D6A35',
+    sash: '#EDE8DC',
+    hair: '#2B241E',
     hat: 'khan_dong',
-    hatColor: '#8C5800',
-    baseRim: '#FFE866',
-    glowColor: '#FFF399',
-    skin: '#FFE3CC',
+    hatColor: '#6E522B',
+    baseRim: '#CBB676',
+    glowColor: '#DDD09E',
+    skin: '#F2D9C4',
     prop: 'gem_ring',
   },
   tho_tra: {
-    robeTop: '#2EE6A6',
-    robeBottom: '#0A6E54',
-    sash: '#FFF3C4',
-    hair: '#12211C',
+    robeTop: '#568C7D',
+    robeBottom: '#31574C',
+    sash: '#EAE4D4',
+    hair: '#202B27',
     hat: 'non_la',
-    hatColor: '#E8F7DC',
-    baseRim: '#48F5BA',
-    glowColor: '#94FFD9',
-    skin: '#FFE2C8',
+    hatColor: '#D9E0CC',
+    baseRim: '#689E8E',
+    glowColor: '#8FBAB0',
+    skin: '#F2D8C2',
     prop: 'tea_set',
   },
   tho_son_mai: {
-    robeTop: '#FF5C8D',
-    robeBottom: '#780E34',
-    sash: '#FFE066',
-    hair: '#221118',
+    robeTop: '#9E596F',
+    robeBottom: '#612F3F',
+    sash: '#DBC38C',
+    hair: '#2E2026',
     hat: 'hair_bun',
-    hatColor: '#FFE066',
-    baseRim: '#FF7FA6',
-    glowColor: '#FFB3CA',
-    skin: '#FFE4D0',
+    hatColor: '#D4BC7E',
+    baseRim: '#B06A80',
+    glowColor: '#C98FA1',
+    skin: '#F5DAC7',
     prop: 'lacquer_box',
   },
   tho_det_chieu: {
-    robeTop: '#F59F00',
-    robeBottom: '#8C4400',
-    sash: '#FFF8D6',
-    hair: '#1D1814',
+    robeTop: '#B8874B',
+    robeBottom: '#755024',
+    sash: '#EBE4D5',
+    hair: '#2B2520',
     hat: 'straw_hat',
-    hatColor: '#FFD966',
-    baseRim: '#FFC04D',
-    glowColor: '#FFDB8F',
-    skin: '#FDDBBC',
+    hatColor: '#D9C386',
+    baseRim: '#C4955A',
+    glowColor: '#D9B282',
+    skin: '#EDD0B5',
     prop: 'woven_mat',
   },
   tho_theu: {
-    robeTop: '#DA77F2',
-    robeBottom: '#70208C',
-    sash: '#FFF5B8',
-    hair: '#201424',
+    robeTop: '#9973A1',
+    robeBottom: '#5D4063',
+    sash: '#EDE3D5',
+    hair: '#2C222E',
     hat: 'ribbon',
-    hatColor: '#FF85C0',
-    baseRim: '#E599F7',
-    glowColor: '#F2C2FC',
-    skin: '#FFE5D2',
+    hatColor: '#C78EA6',
+    baseRim: '#AD88B3',
+    glowColor: '#C8AACD',
+    skin: '#F5DAC8',
     prop: 'embroidery_hoop',
   },
   tho_banh: {
-    robeTop: '#69DB7C',
-    robeBottom: '#1F7A36',
-    sash: '#FFF3B0',
-    hair: '#162018',
+    robeTop: '#6B9675',
+    robeBottom: '#3E6146',
+    sash: '#EDE3C7',
+    hair: '#232B24',
     hat: 'headband',
-    hatColor: '#FF6B6B',
-    baseRim: '#8CE99A',
-    glowColor: '#B8F5C2',
-    skin: '#FFE2C8',
+    hatColor: '#BF736D',
+    baseRim: '#7EA888',
+    glowColor: '#A3C4AA',
+    skin: '#F2D7C2',
     prop: 'cake_tray',
   },
   tho_trong: {
-    robeTop: '#FF6B4A',
-    robeBottom: '#8F1900',
-    sash: '#FFE066',
-    hair: '#211412',
+    robeTop: '#B56B59',
+    robeBottom: '#733D30',
+    sash: '#E6D19E',
+    hair: '#2E2220',
     hat: 'cap',
-    hatColor: '#9E1A1A',
-    baseRim: '#FF8F70',
-    glowColor: '#FFBCA8',
-    skin: '#FCE0C4',
+    hatColor: '#753330',
+    baseRim: '#C47D6A',
+    glowColor: '#D69B8B',
+    skin: '#EED3BC',
     prop: 'festival_drum',
   },
 };
@@ -274,11 +274,11 @@ export function ChibiPawn3D({
       <svg
         viewBox="0 0 96 102"
         className="w-full h-full overflow-visible"
-        style={{
-          filter: active
-            ? `drop-shadow(0 0 2px #FFFFFF) drop-shadow(0 0 11px ${look.glowColor}) drop-shadow(0 6px 10px rgba(0,0,0,0.62))`
-            : `drop-shadow(0 0 1.4px rgba(255,255,255,0.92)) drop-shadow(0 0 6px ${look.baseRim}AA) drop-shadow(0 4px 7px rgba(0,0,0,0.55))`,
-        }}
+        style={
+          active
+            ? { filter: `drop-shadow(0 0 8px ${look.glowColor}) drop-shadow(0 5px 8px rgba(0,0,0,0.55))` }
+            : undefined
+        }
         aria-hidden="true"
       >
         <defs>
@@ -340,68 +340,103 @@ export function ChibiPawn3D({
           strokeWidth="1.8"
         />
 
-        {/* Chibi Tunic / Body */}
+        {/* Dainty glossy shoes peeking flush on pedestal */}
+        <ellipse cx="39" cy="87.2" rx="5.2" ry="3.2" fill={look.robeBottom} stroke="#FFFFFF" strokeWidth="1" />
+        <ellipse cx="53" cy="87.2" rx="5.2" ry="3.2" fill={look.robeBottom} stroke="#FFFFFF" strokeWidth="1" />
+
+        {/* Slim graceful flared A-line tunic + white lace underskirt */}
         <path
-          d="M31 58 C31 50, 61 50, 61 58 L67 83 C67 88.5, 25 88.5, 25 83 Z"
+          d="M36 56 C37 51, 55 51, 56 56 L54 66 C59 73, 63 80, 62 84.5 Q46 89 30 84.5 C29 80, 33 73, 38 66 Z"
+          fill="#FFF8F4"
+          stroke="#FFFFFF"
+          strokeWidth="1.2"
+        />
+        <path
+          d="M36.5 55.5 C37 50, 55 50, 55.5 55.5 L53.5 66 C58.5 72, 62 78.5, 61 82 Q46 86 31 82 C30 78.5, 33.5 72, 38.5 66 Z"
           fill={`url(#${gradId}_robe)`}
           stroke="#FFFFFF"
-          strokeWidth="1.5"
+          strokeWidth="1.4"
         />
-        {/* Collar & Sash */}
+        {/* Golden hem piping */}
         <path
-          d="M37 54 Q46 61 55 54"
+          d="M31.5 81.2 Q46 85.4 60.5 81.2"
+          fill="none"
+          stroke="#FFE89A"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+        />
+        {/* Delicate Collar & Cinched Waist Ribbon Bow */}
+        <path
+          d="M39.5 53 Q46 58.5 52.5 53"
           fill="none"
           stroke={look.sash}
-          strokeWidth="3.8"
+          strokeWidth="3.2"
           strokeLinecap="round"
         />
         <path
-          d="M31 71 Q46 75.5 61 71"
+          d="M37.5 65.5 Q46 68.5 54.5 65.5"
           fill="none"
           stroke={look.sash}
-          strokeWidth="4.4"
+          strokeWidth="3.6"
           strokeLinecap="round"
         />
-        {/* Glossy specular sheen */}
+        <ellipse cx="42.5" cy="67" rx="3.4" ry="2.2" fill={look.sash} stroke="#FFFFFF" strokeWidth="0.7" transform="rotate(-14 42.5 67)" />
+        <ellipse cx="49.5" cy="67" rx="3.4" ry="2.2" fill={look.sash} stroke="#FFFFFF" strokeWidth="0.7" transform="rotate(14 49.5 67)" />
+        <circle cx="46" cy="66.8" r="1.9" fill="#FFE066" stroke="#FFFFFF" strokeWidth="0.6" />
+        {/* Glossy 5D satin sheen highlight */}
         <path
-          d="M36 60 Q34 70 35 79"
+          d="M39 59 Q37 68 36 77"
           fill="none"
-          stroke="rgba(255,255,255,0.55)"
-          strokeWidth="3.4"
+          stroke="rgba(255,255,255,0.58)"
+          strokeWidth="2.6"
           strokeLinecap="round"
         />
 
-        {/* Back hair volume */}
-        <ellipse cx="46" cy="40" rx="21" ry="19" fill={look.hair} stroke="#FFFFFF" strokeWidth="1.2" />
+        {/* Fluffy back hair volume */}
+        <ellipse cx="46" cy="39.5" rx="20.5" ry="18.6" fill={look.hair} stroke="#FFFFFF" strokeWidth="1.2" />
 
-        {/* Glossy 3D Chibi Head */}
-        <circle
+        {/* Cute sculpted porcelain 5D face */}
+        <ellipse
           cx="46"
-          cy="39"
-          r="17.8"
+          cy="39.5"
+          rx="16.8"
+          ry="15.8"
           fill={`url(#${gradId}_skin)`}
           stroke="#FFFFFF"
           strokeWidth="1.1"
         />
 
-        {/* Hair bangs */}
+        {/* Multi-strand swept cute hair bangs & cheek-framing side locks */}
         <path
-          d="M28.5 37 C30 23, 62 23, 63.5 37 C57 31, 50 30, 45 33 C40 30, 34 32, 28.5 37 Z"
+          d="M28.5 36.5 C29.5 21.5, 62.5 21.5, 63.5 36.5 C59 31.5, 55 29.5, 52 33 C48 29, 44 29, 40 33 C37 29.5, 33 31.5, 28.5 36.5 Z"
           fill={look.hair}
         />
+        <path d="M29 36 C27.5 44, 30.5 51, 34 52 C32 45, 32 40, 33 35 Z" fill={look.hair} />
+        <path d="M63 36 C64.5 44, 61.5 51, 58 52 C60 45, 60 40, 59 35 Z" fill={look.hair} />
+        {/* Glossy silky hair halo sheen */}
+        <path d="M34 27 Q46 22.5 58 27" fill="none" stroke="rgba(255,244,255,0.45)" strokeWidth="2.2" strokeLinecap="round" />
 
-        {/* Sparkling Eyes & bright smile */}
-        <circle cx="39.5" cy="41" r="2.9" fill="#182032" />
-        <circle cx="38.5" cy="39.9" r="1.25" fill="#FFFFFF" />
-        <circle cx="52.5" cy="41" r="2.9" fill="#182032" />
-        <circle cx="51.5" cy="39.9" r="1.25" fill="#FFFFFF" />
-        <ellipse cx="34.2" cy="45.2" rx="3.4" ry="1.9" fill="#FF7A9A" opacity="0.72" />
-        <ellipse cx="57.8" cy="45.2" rx="3.4" ry="1.9" fill="#FF7A9A" opacity="0.72" />
+        {/* Big Luminous 5D Sparkling Doll Eyes */}
+        <ellipse cx="39.2" cy="40.8" rx="3.9" ry="4.4" fill="#1D1224" />
+        <ellipse cx="39.2" cy="41.8" rx="2.9" ry="2.6" fill="#5A2D28" opacity="0.65" />
+        <circle cx="37.8" cy="39.0" r="1.6" fill="#FFFFFF" />
+        <circle cx="40.7" cy="42.8" r="0.85" fill="#FFF9D6" />
+        <path d="M34.8 38.4 Q39.2 34.8 43.2 38.2" fill="none" stroke="#180F1E" strokeWidth="1.5" strokeLinecap="round" />
+
+        <ellipse cx="52.8" cy="40.8" rx="3.9" ry="4.4" fill="#1D1224" />
+        <ellipse cx="52.8" cy="41.8" rx="2.9" ry="2.6" fill="#5A2D28" opacity="0.65" />
+        <circle cx="51.4" cy="39.0" r="1.6" fill="#FFFFFF" />
+        <circle cx="54.3" cy="42.8" r="0.85" fill="#FFF9D6" />
+        <path d="M48.8 38.2 Q52.8 34.8 57.2 38.4" fill="none" stroke="#180F1E" strokeWidth="1.5" strokeLinecap="round" />
+
+        {/* Soft glowing rosy cheeks & sweet happy smile */}
+        <ellipse cx="34.2" cy="45.8" rx="3.8" ry="2.1" fill="#D97E92" opacity="0.46" />
+        <ellipse cx="57.8" cy="45.8" rx="3.8" ry="2.1" fill="#D97E92" opacity="0.46" />
         <path
-          d="M42.5 46.2 Q46 49.5 49.5 46.2"
+          d="M43.2 46.8 Q46 49.4 48.8 46.8"
           fill="none"
-          stroke="#8C3330"
-          strokeWidth="1.8"
+          stroke="#C26476"
+          strokeWidth="1.7"
           strokeLinecap="round"
         />
 
@@ -639,16 +674,13 @@ export function ChibiPawn3D({
           </g>
         )}
 
-        {/* Twinkling BLING 4-point star sparkles! */}
-        <g className="bling-twinkle" transform="translate(18, 22)">
-          <path d="M0 -6 L1.6 -1.6 L6 0 L1.6 1.6 L0 6 L-1.6 1.6 L-6 0 L-1.6 -1.6 Z" fill="#FFFFFF" />
-        </g>
-        <g className="bling-twinkle-delay" transform="translate(80, 26)">
-          <path d="M0 -5 L1.4 -1.4 L5 0 L1.4 1.4 L0 5 L-1.4 1.4 L-5 0 L-1.4 -1.4 Z" fill="#FFF3A8" />
+        {/* Subtle star gleams (animated only on the active pawn to stay silky smooth!) */}
+        <g className={active ? 'bling-twinkle' : undefined} transform="translate(18, 22)" opacity={active ? 0.92 : 0.45}>
+          <path d="M0 -5 L1.3 -1.3 L5 0 L1.3 1.3 L0 5 L-1.3 1.3 L-5 0 L-1.3 -1.3 Z" fill="#F5EED6" />
         </g>
         {active && (
-          <g className="bling-twinkle" transform="translate(76, 84)">
-            <path d="M0 -5.5 L1.5 -1.5 L5.5 0 L1.5 1.5 L0 5.5 L-1.5 1.5 L-5.5 0 L-1.5 -1.5 Z" fill="#FFFFFF" />
+          <g className="bling-twinkle-delay" transform="translate(80, 26)">
+            <path d="M0 -4.8 L1.3 -1.3 L4.8 0 L1.3 1.3 L0 4.8 L-1.3 1.3 L-4.8 0 L-1.3 -1.3 Z" fill="#E8D8A6" />
           </g>
         )}
       </svg>

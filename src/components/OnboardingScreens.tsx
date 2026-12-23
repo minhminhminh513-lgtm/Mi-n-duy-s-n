@@ -8,6 +8,7 @@ import {
   Dices,
   Flame,
   Pencil,
+  QrCode,
   Sparkles,
   Trophy,
   User,
@@ -35,6 +36,7 @@ import { CHIBI_ACCENT_MAP, ChibiPawn3D } from './ChibiPawn3D';
 interface HomeScreenProps {
   onStart: () => void;
   onOpenRooms?: () => void;
+  onOpenQr?: () => void;
 }
 
 const GOLD_EMBERS = [
@@ -49,7 +51,7 @@ const GOLD_EMBERS = [
   { left: '92%', bottom: '11%', delay: '2.2s', size: 6 },
 ];
 
-export function HomeScreen({ onStart, onOpenRooms }: HomeScreenProps) {
+export function HomeScreen({ onStart, onOpenRooms, onOpenQr }: HomeScreenProps) {
   const [heroIdx, setHeroIdx] = useState(0);
 
   useEffect(() => {
@@ -170,6 +172,17 @@ export function HomeScreen({ onStart, onOpenRooms }: HomeScreenProps) {
             >
               <Users className="w-5 h-5 text-[#58B6FF]" />
               <span>Phòng nhóm / Ghép trận</span>
+            </button>
+          )}
+          {onOpenQr && (
+            <button
+              type="button"
+              onClick={onOpenQr}
+              className="px-5 py-4 rounded-xl bg-[#091A2E]/92 hover:bg-[#132E4E] text-[#FFE89A] font-display font-bold text-base md:text-lg border-2 border-[#FFE066]/80 shadow-[0_10px_28px_rgba(0,0,0,0.6)] active:scale-[0.97] transition-all inline-flex items-center gap-2 cursor-pointer"
+              title="Hiện mã QR để quét mở trò chơi"
+            >
+              <QrCode className="w-5 h-5 text-[#FFE066]" />
+              <span>Mã QR</span>
             </button>
           )}
         </div>
@@ -504,7 +517,7 @@ export function CharacterSetupScreen({
       />
 
       <div className="relative z-10 w-full max-w-[1520px] mx-auto fade-in-up">
-        <div className="glass-panel rounded-2xl p-3 md:p-4 space-y-3 border-2 border-[#DFB659]/55">
+        <div className="bg-[#0C192A]/95 shadow-[0_14px_34px_rgba(4,10,18,0.52)] text-[#F4EFE4] rounded-2xl p-3 md:p-4 space-y-3 border-2 border-[#DFB659]/55">
           {/* Header + Sequential 20s Status + Player Count */}
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5 pb-3 border-b border-[#DFB659]/25">
             <div className="flex flex-wrap items-center gap-3">
