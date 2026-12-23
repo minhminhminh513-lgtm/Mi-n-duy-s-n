@@ -1,0 +1,8 @@
+{
+  "name": "Remix Hành Trình Làng Nghề Việt",
+  "description": "Khám phá các làng nghề truyền thống miền Bắc Việt Nam qua bàn cờ tương tác chân thực với nghệ nhân, lễ hội, chợ di sản và thử thách kiến thức.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

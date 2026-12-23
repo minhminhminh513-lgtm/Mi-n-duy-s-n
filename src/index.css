@@ -1,0 +1,459 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --color-navy-deep: #0D1827;
+  --color-navy: #142336;
+  --color-navy-soft: #1E334D;
+  --color-navy-line: #314C6E;
+  --color-gold: #DFB659;
+  --color-gold-light: #F3DC99;
+  --color-gold-dark: #A67B28;
+  --color-ivory: #F4EFE4;
+  --color-ivory-muted: #B8C4D4;
+  --color-lotus: #D87A90;
+  --color-jade: #3A7D5C;
+  --color-vermilion: #B83A32;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-ivory);
+    background-color: #0D1827;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.glass-panel {
+  background: rgba(16, 29, 46, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(223, 182, 89, 0.28);
+  box-shadow: 0 14px 34px rgba(4, 10, 18, 0.42);
+  color: #F4EFE4;
+}
+
+.glass-panel-soft {
+  background: rgba(16, 29, 46, 0.82);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(223, 182, 89, 0.26);
+  box-shadow: 0 8px 22px rgba(4, 10, 18, 0.34);
+  color: #F4EFE4;
+}
+
+.brass-coin {
+  background: radial-gradient(circle at 32% 28%, #F6E2A6 0%, #DFB659 46%, #A67B28 84%, #7A5413 100%);
+  box-shadow: inset 0 1px 2px rgba(255, 252, 236, 0.75), inset 0 -2px 3px rgba(68, 44, 6, 0.48), 0 3px 10px rgba(0, 0, 0, 0.36);
+}
+
+/* 3D Realistic Heritage Dice — solid opaque cube (NO filter on preserve-3d so depth sorting never breaks!) */
+.dice-scene {
+  perspective: 820px;
+  position: relative;
+}
+
+.dice-ground-shadow {
+  width: 68px;
+  height: 16px;
+  border-radius: 9999px;
+  background: radial-gradient(ellipse at center, rgba(2, 6, 14, 0.72) 0%, rgba(2, 6, 14, 0) 74%);
+  margin-top: 10px;
+  pointer-events: none;
+}
+
+.dice-ground-shadow-sm {
+  width: 42px;
+  height: 10px;
+  margin-top: 6px;
+}
+
+.dice-cube {
+  width: 78px;
+  height: 78px;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.34s cubic-bezier(0.22, 1.25, 0.32, 1);
+  will-change: transform;
+}
+
+.dice-cube-sm {
+  width: 50px;
+  height: 50px;
+}
+
+.dice-cube.rolling {
+  animation: diceTumble 0.34s linear infinite;
+}
+
+/* Lively continuous idle bob & gentle sway so both dice look alive before clicking */
+.dice-idle-left {
+  animation: diceIdleFloatA 2.1s ease-in-out infinite;
+}
+
+.dice-idle-right {
+  animation: diceIdleFloatB 2.1s ease-in-out 0.35s infinite;
+}
+
+@keyframes diceIdleFloatA {
+  0%, 100% { transform: translateY(0px) rotateZ(-4deg); }
+  50%      { transform: translateY(-9px) rotateZ(4deg); }
+}
+
+@keyframes diceIdleFloatB {
+  0%, 100% { transform: translateY(-2px) rotateZ(5deg); }
+  50%      { transform: translateY(-11px) rotateZ(-3deg); }
+}
+
+/* Fast, wild physical scatter across the open village map when thrown */
+.dice-throw-left {
+  animation: diceScatterLeft 0.68s cubic-bezier(0.18, 0.85, 0.3, 1) forwards;
+}
+
+.dice-throw-right {
+  animation: diceScatterRight 0.68s cubic-bezier(0.18, 0.85, 0.3, 1) forwards;
+}
+
+@keyframes diceScatterLeft {
+  0%   { transform: translate(0px, -8px) scale(1); }
+  18%  { transform: translate(-115px, -85px) scale(1.22); }
+  38%  { transform: translate(72px, 68px) scale(1.16); }
+  60%  { transform: translate(-84px, 24px) scale(1.1); }
+  80%  { transform: translate(26px, -26px) scale(1.06); }
+  92%  { transform: translate(-10px, 6px) scale(1.02); }
+  100% { transform: translate(0px, 0px) scale(1); }
+}
+
+@keyframes diceScatterRight {
+  0%   { transform: translate(0px, -8px) scale(1); }
+  18%  { transform: translate(118px, -78px) scale(1.22); }
+  38%  { transform: translate(-68px, 74px) scale(1.16); }
+  60%  { transform: translate(90px, 20px) scale(1.1); }
+  80%  { transform: translate(-30px, -22px) scale(1.06); }
+  92%  { transform: translate(12px, 8px) scale(1.02); }
+  100% { transform: translate(0px, 0px) scale(1); }
+}
+
+@keyframes diceTumble {
+  0%   { transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg); }
+  25%  { transform: rotateX(210deg) rotateY(150deg) rotateZ(90deg); }
+  50%  { transform: rotateX(420deg) rotateY(300deg) rotateZ(180deg); }
+  75%  { transform: rotateX(600deg) rotateY(450deg) rotateZ(270deg); }
+  100% { transform: rotateX(720deg) rotateY(720deg) rotateZ(360deg); }
+}
+
+/* Solid interior cross-planes seal the cube corners so you never see a hollow hole */
+.dice-core {
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+  pointer-events: none;
+  backface-visibility: visible;
+}
+
+.dice-face {
+  position: absolute;
+  inset: 0;
+  width: 78px;
+  height: 78px;
+  box-sizing: border-box;
+  border-radius: 10px;
+  border: 2px solid rgba(255, 255, 255, 0.55);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  padding: 10px;
+  gap: 2px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.dice-face-sm {
+  width: 50px;
+  height: 50px;
+  border-radius: 7px;
+  padding: 6px;
+  gap: 1px;
+  border-width: 1.5px;
+}
+
+/* 4 Diverse Vietnamese Craft Dice Styles — crisp solid glossy bodies */
+.dice-theme-ivory .dice-face {
+  background: linear-gradient(145deg, #FFFFFF 0%, #F7F4EC 58%, #E6DEC8 100%);
+  border-color: #C9B993;
+  box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.95), inset 0 -2px 4px rgba(145, 125, 88, 0.22);
+}
+.dice-theme-ivory .dice-core { background: #DDD4BE; }
+
+.dice-theme-lacquer .dice-face {
+  background: linear-gradient(145deg, #FF4D4D 0%, #D41726 52%, #990B17 100%);
+  border-color: #FFD166;
+  box-shadow: inset 0 2px 4px rgba(255, 210, 210, 0.5), inset 0 -2px 4px rgba(80, 0, 8, 0.45);
+}
+.dice-theme-lacquer .dice-core { background: #8A0A14; }
+
+.dice-theme-jade .dice-face {
+  background: linear-gradient(145deg, #5CE8B5 0%, #159A6E 56%, #0B5E42 100%);
+  border-color: #FFF0B3;
+  box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.45), inset 0 -2px 4px rgba(4, 42, 28, 0.45);
+}
+.dice-theme-jade .dice-core { background: #0C583E; }
+
+.dice-theme-cobalt .dice-face {
+  background: linear-gradient(145deg, #6EC1FF 0%, #1B64C4 56%, #0E3573 100%);
+  border-color: #FFF3CC;
+  box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.45), inset 0 -2px 4px rgba(6, 20, 52, 0.45);
+}
+.dice-theme-cobalt .dice-core { background: #0E3573; }
+
+.dice-face-1 { transform: rotateY(0deg) translateZ(39px); }
+.dice-face-2 { transform: rotateY(90deg) translateZ(39px); }
+.dice-face-3 { transform: rotateX(90deg) translateZ(39px); }
+.dice-face-4 { transform: rotateX(-90deg) translateZ(39px); }
+.dice-face-5 { transform: rotateY(-90deg) translateZ(39px); }
+.dice-face-6 { transform: rotateY(180deg) translateZ(39px); }
+
+.dice-face-sm.dice-face-1 { transform: rotateY(0deg) translateZ(25px); }
+.dice-face-sm.dice-face-2 { transform: rotateY(90deg) translateZ(25px); }
+.dice-face-sm.dice-face-3 { transform: rotateX(90deg) translateZ(25px); }
+.dice-face-sm.dice-face-4 { transform: rotateX(-90deg) translateZ(25px); }
+.dice-face-sm.dice-face-5 { transform: rotateY(-90deg) translateZ(25px); }
+.dice-face-sm.dice-face-6 { transform: rotateY(180deg) translateZ(25px); }
+
+/* Raised crisp high-contrast pips (no sunken hole look!) */
+.dice-pip {
+  width: 15px;
+  height: 15px;
+  border-radius: 9999px;
+  place-self: center;
+  background: radial-gradient(circle at 38% 32%, #3B495E 0%, #121B28 78%);
+  box-shadow: 0 1px 1px rgba(255, 255, 255, 0.65);
+}
+
+.dice-pip-sm {
+  width: 9.5px;
+  height: 9.5px;
+}
+
+.dice-pip-red {
+  background: radial-gradient(circle at 38% 32%, #FF595E 0%, #B8121E 82%);
+  width: 17px;
+  height: 17px;
+  box-shadow: 0 1px 2px rgba(255, 255, 255, 0.7);
+}
+
+.dice-pip-white {
+  background: radial-gradient(circle at 38% 32%, #FFFFFF 0%, #F4EFE4 72%, #DFD5BE 100%);
+  width: 15px;
+  height: 15px;
+  box-shadow: 0 1px 2px rgba(60, 0, 6, 0.55);
+}
+
+.dice-pip-gold {
+  background: radial-gradient(circle at 38% 32%, #FFFDF2 0%, #FFE066 62%, #D49B1A 100%);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+}
+
+.dice-pip-sm.dice-pip-red {
+  width: 11px;
+  height: 11px;
+}
+
+.dice-pip-sm.dice-pip-white {
+  width: 9.5px;
+  height: 9.5px;
+}
+
+/* Circled roll total pop animation */
+.roll-circle-pop {
+  animation: rollCirclePop 0.42s cubic-bezier(0.18, 1.35, 0.35, 1) forwards;
+}
+
+@keyframes rollCirclePop {
+  0%   { opacity: 0; transform: scale(0.45); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* 3D Chibi Figurine Idle & Calm Visible Walking Hop */
+.chibi-hop {
+  animation: chibiHop 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes chibiHop {
+  0%   { transform: translateY(0) scale(1); }
+  38%  { transform: translateY(-20px) scale(1.08, 0.92); }
+  75%  { transform: translateY(2px) scale(0.95, 1.05); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+.chibi-idle {
+  animation: chibiBreathe 2.8s ease-in-out infinite;
+}
+
+@keyframes chibiBreathe {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2.5px); }
+}
+
+.map-node-selectable {
+  animation: nodeLift 1.3s ease-in-out infinite;
+}
+
+@keyframes nodeLift {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  50% { transform: translate(-50%, -50%) scale(1.12); }
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Bling sparkle & glowing halo for 3D artisan pawns */
+.bling-twinkle {
+  animation: blingTwinkle 1.6s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.bling-twinkle-delay {
+  animation: blingTwinkle 1.9s ease-in-out 0.65s infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes blingTwinkle {
+  0%, 100% { opacity: 0.2; transform: scale(0.55) rotate(0deg); }
+  50%      { opacity: 1; transform: scale(1.22) rotate(45deg); }
+}
+
+/* Auto-appear dice entrance on every new turn */
+.dice-auto-appear {
+  animation: diceAutoAppear 0.42s cubic-bezier(0.16, 1.25, 0.3, 1) forwards;
+}
+
+@keyframes diceAutoAppear {
+  0%   { opacity: 0; transform: scale(0.55) translateY(-18px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* Cinematic slow zoom-pan for epic Miền Duy Sản opening screen */
+.hero-pan-zoom {
+  animation: heroPanZoom 18s ease-in-out infinite alternate;
+}
+
+@keyframes heroPanZoom {
+  0%   { transform: scale(1.04) translate(-0.8%, -0.4%); }
+  100% { transform: scale(1.13) translate(0.8%, 0.6%); }
+}
+
+/* Grand golden light sweep shimmer */
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.55) 50%,
+    transparent 80%
+  );
+  transform: translateX(-120%);
+  animation: btnShimmer 3.2s ease-in-out infinite;
+}
+
+@keyframes btnShimmer {
+  0%   { transform: translateX(-120%); }
+  45%  { transform: translateX(120%); }
+  100% { transform: translateX(120%); }
+}
+
+@keyframes goldFloat {
+  0%   { transform: translateY(10px) scale(0.6); opacity: 0; }
+  35%  { opacity: 0.95; }
+  100% { transform: translateY(-90px) scale(1.15); opacity: 0; }
+}
+
+.gold-ember {
+  animation: goldFloat 5.5s ease-in-out infinite;
+}
+
+/* 360-degree 3D Character Turntable Showcase Stage */
+.turntable-perspective {
+  perspective: 900px;
+}
+
+.turntable-spin-360 {
+  transform-style: preserve-3d;
+  animation: turntableSpin360 4.8s linear infinite;
+}
+
+.turntable-spin-fast {
+  transform-style: preserve-3d;
+  animation: turntableSpin360 1.4s cubic-bezier(0.22, 1, 0.36, 1) 1;
+}
+
+@keyframes turntableSpin360 {
+  0%   { transform: rotateY(0deg); }
+  100% { transform: rotateY(360deg); }
+}
+
+.stage-ring-glow {
+  animation: stageRingPulse 2.8s ease-in-out infinite;
+}
+
+@keyframes stageRingPulse {
+  0%, 100% { opacity: 0.72; transform: scale(1); }
+  50%      { opacity: 1; transform: scale(1.05); }
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dice-cube.rolling,
+  .dice-throw-left,
+  .dice-throw-right,
+  .roll-circle-pop,
+  .dice-auto-appear,
+  .map-node-selectable,
+  .fade-in-up,
+  .chibi-hop,
+  .chibi-idle,
+  .bling-twinkle,
+  .bling-twinkle-delay,
+  .hero-pan-zoom,
+  .btn-shimmer::after,
+  .gold-ember,
+  .turntable-spin-360,
+  .turntable-spin-fast,
+  .stage-ring-glow {
+    animation: none !important;
+  }
+  .dice-cube {
+    transition: none !important;
+  }
+}
