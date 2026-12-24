@@ -13,6 +13,12 @@ export const ASSETS = {
   lotusReal: '/src/assets/images/lotus_real_photo_1798015633394.jpg',
   festivalGateReal: '/src/assets/images/festival_gate_real_1798015633430.jpg',
   portraitsGrid: '/src/assets/images/vietnamese_travelers_portraits_1798014464806.jpg',
+  shopBatTrang: '/src/assets/images/shop_bat_trang_teapot_1798104986427.jpg',
+  shopVanPhuc: '/src/assets/images/shop_van_phuc_silk_scarf_1798104988628.jpg',
+  shopDongHo: '/src/assets/images/shop_dong_ho_painting_1798104988594.jpg',
+  shopNonChuong: '/src/assets/images/shop_non_chuong_hat_1798104987567.jpg',
+  shopPhuVinh: '/src/assets/images/shop_phu_vinh_bamboo_bag_1798104986761.jpg',
+  shopTanCuong: '/src/assets/images/shop_tan_cuong_tea_box_1798104988971.jpg',
 } as const;
 
 export type AssetKey = keyof typeof ASSETS;

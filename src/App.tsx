@@ -9,6 +9,7 @@ import {
   PanelRightOpen,
   QrCode,
   RotateCcw,
+  ShoppingBag,
   Users,
   Volume2,
   VolumeX,
@@ -25,6 +26,7 @@ import {
   HomeScreen,
   RulesScreen,
 } from './components/OnboardingScreens';
+import { HeritageShopScreen } from './components/HeritageShopScreen';
 import { PlayerPanel } from './components/PlayerPanel';
 import { QrCodeModal } from './components/QrCodeModal';
 import { RoomLobbyModal } from './components/RoomLobbyModal';
@@ -67,6 +69,7 @@ import {
   setSoundMuted,
 } from './sound';
 import { REGION_LIST, REGIONS } from './regions';
+import { loadRewardPoints, saveRewardPoints } from './shopData';
 import {
   ActiveEncounter,
   CollectibleCard,
@@ -155,6 +158,9 @@ export default function App() {
   const [qrModalOpen, setQrModalOpen] = useState(false);
   const [inviteRoomCode, setInviteRoomCode] = useState<string>('');
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [rewardPoints, setRewardPoints] = useState<number>(() => loadRewardPoints());
+  const [justEarnedPoints, setJustEarnedPoints] = useState<number>(0);
+  const [matchRewardClaimed, setMatchRewardClaimed] = useState(false);
   const handledUrlInviteRef = useRef(false);
 
   const toastTimerRef = useRef<number | null>(null);
@@ -323,6 +329,8 @@ export default function App() {
     setIncomingTrade(null);
     setRevealedMissionPlayerId(null);
     setSidebarOpen(false);
+    setMatchRewardClaimed(false);
+    setJustEarnedPoints(0);
     setScreen('play');
     showToast(
       `Bắt đầu tại ${REGIONS[regionId].startLabel} (${nextPlayers.length} người)! ${nextPlayers[0].name}, chạm vào xúc xắc để tung.`,
@@ -394,6 +402,8 @@ export default function App() {
     setIncomingTrade(null);
     setRevealedMissionPlayerId(null);
     setSidebarOpen(false);
+    setMatchRewardClaimed(false);
+    setJustEarnedPoints(0);
     setRoomModalOpen(false);
     setScreen('play');
     roomSocket.startRoomGame(snapshot);
@@ -1468,7 +1478,58 @@ export default function App() {
     />
   );
 
-  /* ---------- RENDER SCREENS 1, 2, 3 ---------- */
+  const computeMatchEarnedPoints = () => {
+    if (players.length === 0) return 0;
+    const localPlayer =
+      players.find((p) => p.id === roomSocket.selfId && !p.isBot) ||
+      players.find((p) => !p.isBot) ||
+      [...players].sort((a, b) => b.coins - a.coins)[0];
+    if (!localPlayer) return 0;
+    return Math.max(2, localPlayer.coins + localPlayer.completedMissions.length * 2);
+  };
+
+  const handleClaimPointsAndOpenShop = () => {
+    if (!matchRewardClaimed) {
+      const bonus = computeMatchEarnedPoints();
+      const updated = rewardPoints + bonus;
+      setRewardPoints(updated);
+      saveRewardPoints(updated);
+      setJustEarnedPoints(bonus);
+      setMatchRewardClaimed(true);
+    }
+    clearBotTimer();
+    setScreen('shop');
+  };
+
+  const handleRedeemPoints = (used: number) => {
+    if (used <= 0) return;
+    setRewardPoints((prev) => {
+      const next = Math.max(0, prev - used);
+      saveRewardPoints(next);
+      return next;
+    });
+  };
+
+  /* ---------- RENDER SCREENS 1, 2, 3 & SHOP ---------- */
+  if (screen === 'shop') {
+    return (
+      <HeritageShopScreen
+        rewardPoints={rewardPoints}
+        justEarnedPoints={justEarnedPoints}
+        onDismissEarnedBanner={() => setJustEarnedPoints(0)}
+        onRedeemPoints={handleRedeemPoints}
+        onBackHome={() => {
+          setJustEarnedPoints(0);
+          setScreen('home');
+        }}
+        onPlayAgain={() => {
+          setJustEarnedPoints(0);
+          startMatch();
+        }}
+      />
+    );
+  }
+
   if (screen === 'home') {
     return (
       <>
@@ -1476,6 +1537,10 @@ export default function App() {
           onStart={() => setScreen('rules')}
           onOpenRooms={() => setRoomModalOpen(true)}
           onOpenQr={() => setQrModalOpen(true)}
+          onOpenShop={() => {
+            setJustEarnedPoints(0);
+            setScreen('shop');
+          }}
         />
         {roomModal}
         {qrModal}
@@ -1634,6 +1699,19 @@ export default function App() {
               aria-label="Mã QR"
             >
               <QrCode className="w-4 h-4" />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                setJustEarnedPoints(0);
+                setScreen('shop');
+              }}
+              className="inline-flex items-center justify-center p-1.5 rounded-lg bg-[#162C47] hover:bg-[#1F3B5E] border border-[#DFB659]/50 text-[#F3DC99] transition-colors cursor-pointer shrink-0"
+              title="Gian hàng sản phẩm làng nghề"
+              aria-label="Gian hàng"
+            >
+              <ShoppingBag className="w-4 h-4" />
             </button>
 
             <button
@@ -2073,6 +2151,9 @@ export default function App() {
       {turnPhase === 'GAME_OVER' && players.length > 0 && (
         <VictoryModal
           players={players}
+          earnedPoints={computeMatchEarnedPoints()}
+          rewardClaimed={matchRewardClaimed}
+          onClaimPointsAndShop={handleClaimPointsAndOpenShop}
           onPlayAgain={startMatch}
           onBackHome={() => {
             clearBotTimer();

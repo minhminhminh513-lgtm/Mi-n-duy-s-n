@@ -9,6 +9,7 @@ import {
   Flame,
   Pencil,
   QrCode,
+  ShoppingBag,
   Sparkles,
   Trophy,
   User,
@@ -37,6 +38,7 @@ interface HomeScreenProps {
   onStart: () => void;
   onOpenRooms?: () => void;
   onOpenQr?: () => void;
+  onOpenShop?: () => void;
 }
 
 const GOLD_EMBERS = [
@@ -51,7 +53,7 @@ const GOLD_EMBERS = [
   { left: '92%', bottom: '11%', delay: '2.2s', size: 6 },
 ];
 
-export function HomeScreen({ onStart, onOpenRooms, onOpenQr }: HomeScreenProps) {
+export function HomeScreen({ onStart, onOpenRooms, onOpenQr, onOpenShop }: HomeScreenProps) {
   const [heroIdx, setHeroIdx] = useState(0);
 
   useEffect(() => {
@@ -183,6 +185,17 @@ export function HomeScreen({ onStart, onOpenRooms, onOpenQr }: HomeScreenProps) 
             >
               <QrCode className="w-5 h-5 text-[#FFE066]" />
               <span>Mã QR</span>
+            </button>
+          )}
+          {onOpenShop && (
+            <button
+              type="button"
+              onClick={onOpenShop}
+              className="px-5 py-4 rounded-xl bg-[#091A2E]/92 hover:bg-[#132E4E] text-[#FFE89A] font-display font-bold text-base md:text-lg border-2 border-[#DFB659]/75 shadow-[0_10px_28px_rgba(0,0,0,0.6)] active:scale-[0.97] transition-all inline-flex items-center gap-2 cursor-pointer"
+              title="Xem gian hàng sản phẩm làng nghề"
+            >
+              <ShoppingBag className="w-5 h-5 text-[#DFB659]" />
+              <span>Gian hàng</span>
             </button>
           )}
         </div>

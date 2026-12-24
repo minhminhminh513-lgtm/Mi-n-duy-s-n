@@ -1,7 +1,8 @@
-import { ArrowLeftRight, RotateCcw, Trophy } from 'lucide-react';
+import { ArrowLeftRight, ArrowRight, RotateCcw, ShoppingBag, Trophy } from 'lucide-react';
 import { useState } from 'react';
 import { ASSETS } from '../assets';
 import { MISSIONS_TO_WIN, getWinner } from '../gameData';
+import { POINT_VALUE_VND, formatVnd } from '../shopData';
 import { PlayerState, RegionId, TradeProposal } from '../types';
 import { AvatarPortrait } from './AvatarPortrait';
 import { BrassCoin } from './BrassCoin';
@@ -261,11 +262,21 @@ export function TradeReviewModal({
 /* ---------- VICTORY SCREEN ---------- */
 interface VictoryModalProps {
   players: PlayerState[];
+  earnedPoints: number;
+  rewardClaimed: boolean;
+  onClaimPointsAndShop: () => void;
   onPlayAgain: () => void;
   onBackHome: () => void;
 }
 
-export function VictoryModal({ players, onPlayAgain, onBackHome }: VictoryModalProps) {
+export function VictoryModal({
+  players,
+  earnedPoints,
+  rewardClaimed,
+  onClaimPointsAndShop,
+  onPlayAgain,
+  onBackHome,
+}: VictoryModalProps) {
   const winner = getWinner(players);
   const sorted = [...players].sort((a, b) => {
     if (b.coins !== a.coins) return b.coins - a.coins;
@@ -299,7 +310,7 @@ export function VictoryModal({ players, onPlayAgain, onBackHome }: VictoryModalP
         </div>
 
         <div className="p-5 space-y-4">
-          <div className="space-y-2 max-h-72 overflow-y-auto pr-1">
+          <div className="space-y-2 max-h-60 overflow-y-auto pr-1">
             {sorted.map((p, idx) => (
               <div
                 key={p.id}
@@ -310,7 +321,7 @@ export function VictoryModal({ players, onPlayAgain, onBackHome }: VictoryModalP
                 }`}
               >
                 <div className="flex items-center gap-3 min-w-0">
-                  <span className="font-mono font-bold text-sm text-[#DFB659] w-5">
+                  <span className="font-mono font-bold text-sm text-[#DFB659] w-5 tabular-nums">
                     #{idx + 1}
                   </span>
                   <AvatarPortrait characterId={p.characterId} size="sm" />
@@ -331,21 +342,54 @@ export function VictoryModal({ players, onPlayAgain, onBackHome }: VictoryModalP
             ))}
           </div>
 
-          <div className="flex items-center justify-center gap-3 pt-2">
+          <div className="rounded-xl bg-[#0E1B2B] border border-[#DFB659]/30 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div className="flex items-center gap-2.5">
+              <BrassCoin size="sm" />
+              <div>
+                <div className="text-xs font-semibold text-[#F4EFE4]">
+                  {rewardClaimed ? 'Đã cộng điểm tích lũy:' : 'Điểm thưởng ván này:'}{' '}
+                  <span className="font-mono tabular-nums text-[#F3DC99]">
+                    +{earnedPoints} Ấn Hoa Sen
+                  </span>
+                </div>
+                <div className="text-[11px] text-[#B8C4D4]">
+                  Quy đổi ưu đãi tới{' '}
+                  <span className="font-mono tabular-nums text-[#84D2AC]">
+                    {formatVnd(earnedPoints * POINT_VALUE_VND)}
+                  </span>{' '}
+                  tại gian hàng làng nghề
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 pt-1">
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={onBackHome}
+                className="flex-1 sm:flex-initial px-4 py-2.5 rounded-lg border border-[#DFB659]/35 bg-[#1D324C] hover:bg-[#253F5E] text-[#F4EFE4] text-sm font-medium whitespace-nowrap cursor-pointer"
+              >
+                Trang chủ
+              </button>
+              <button
+                type="button"
+                onClick={onPlayAgain}
+                className="flex-1 sm:flex-initial px-4 py-2.5 rounded-lg border border-[#DFB659]/35 bg-[#1D324C] hover:bg-[#253F5E] text-[#F4EFE4] text-sm font-medium inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer"
+              >
+                <RotateCcw className="w-4 h-4" />
+                <span>Chơi lại</span>
+              </button>
+            </div>
+
             <button
               type="button"
-              onClick={onBackHome}
-              className="px-5 py-2.5 rounded-lg border border-[#DFB659]/35 bg-[#1D324C] hover:bg-[#253F5E] text-[#F4EFE4] text-sm font-medium cursor-pointer"
+              onClick={onClaimPointsAndShop}
+              className="px-5 py-2.5 rounded-lg bg-[#DFB659] hover:bg-[#EACA7A] text-[#0D1827] text-sm font-bold inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer"
             >
-              Về trang chủ
-            </button>
-            <button
-              type="button"
-              onClick={onPlayAgain}
-              className="px-6 py-2.5 rounded-lg bg-[#DFB659] hover:bg-[#EACA7A] text-[#0D1827] text-sm font-bold inline-flex items-center gap-2 cursor-pointer"
-            >
-              <RotateCcw className="w-4 h-4" />
-              <span>Chơi lại</span>
+              <ShoppingBag className="w-4 h-4" />
+              <span>{rewardClaimed ? 'Xem sản phẩm' : 'Nhận điểm & Xem sản phẩm'}</span>
+              <ArrowRight className="w-4 h-4" />
             </button>
           </div>
         </div>

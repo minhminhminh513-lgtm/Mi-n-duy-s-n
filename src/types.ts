@@ -1,4 +1,4 @@
-export type ScreenId = 'home' | 'rules' | 'characters' | 'play';
+export type ScreenId = 'home' | 'rules' | 'characters' | 'play' | 'shop';
 
 export type GameMode = 'pvp' | 'bot';
 
